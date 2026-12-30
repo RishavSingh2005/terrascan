@@ -1,0 +1,50 @@
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: terrascan
+      POSTGRES_USER: terrascan_admin
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in deployment environment}
+      APP_DB_PASSWORD: ${TERRASCAN_APP_DB_PASSWORD:?Set a separate runtime DB password}
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./db/init/01-create-runtime-role.sh:/docker-entrypoint-initdb.d/01-create-runtime-role.sh:ro
+      - ./db/init/02-create-runtime-role.sql:/tmp/02-create-runtime-role.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U terrascan_admin -d terrascan"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+    restart: unless-stopped
+  api:
+    build: .
+    command: >-
+      sh -c "TERRASCAN_DATABASE_URL=$$TERRASCAN_MIGRATION_DATABASE_URL alembic upgrade head &&
+      python scripts/preflight.py &&
+      TERRASCAN_DATABASE_URL=$$TERRASCAN_RUNTIME_DATABASE_URL uvicorn terrascan.api:app --host 0.0.0.0 --port 8000"
+    ports:
+      - "127.0.0.1:8000:8000"
+    environment:
+      TERRASCAN_ENV: production
+      TERRASCAN_DATABASE_URL: postgresql+psycopg://terrascan_app:${TERRASCAN_APP_DB_PASSWORD}@db:5432/terrascan
+      TERRASCAN_RUNTIME_DATABASE_URL: postgresql+psycopg://terrascan_app:${TERRASCAN_APP_DB_PASSWORD}@db:5432/terrascan
+      TERRASCAN_MIGRATION_DATABASE_URL: postgresql+psycopg://terrascan_admin:${POSTGRES_PASSWORD}@db:5432/terrascan
+      TERRASCAN_OIDC_ISSUER: ${TERRASCAN_OIDC_ISSUER:?Set OIDC issuer}
+      TERRASCAN_OIDC_AUDIENCE: ${TERRASCAN_OIDC_AUDIENCE:?Set OIDC audience}
+      TERRASCAN_OIDC_JWKS_URL: ${TERRASCAN_OIDC_JWKS_URL:?Set OIDC JWKS URL}
+    depends_on:
+      db:
+        condition: service_healthy
+    restart: unless-stopped
+  dashboard:
+    profiles: ["development"]
+    build: .
+    command: streamlit run src/terrascan/dashboard.py --server.address 0.0.0.0 --server.port 8501
+    ports:
+      - "127.0.0.1:8501:8501"
+    environment:
+      TERRASCAN_API_URL: http://api:8000
+    depends_on:
+      - api
+volumes:
+  postgres_data:

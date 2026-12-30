@@ -1,0 +1,2335 @@
+[
+  {
+    "cell": null,
+    "code": "I001",
+    "end_location": {
+      "column": 41,
+      "row": 18
+    },
+    "filename": "C:\\Users\\asus\\OneDrive\\Desktop\\data science project\\TERRASCAN_9.0.3_SECURITY_ASSESSMENT_BUILD\\terrascan_assessment\\src\\terrascan\\api.py",
+    "fix": {
+      "applicability": "safe",
+      "edits": [
+        {
+          "content": "from datetime import datetime, timezone\nfrom hashlib import sha256\n\nfrom fastapi import Depends, FastAPI, Header, HTTPException, Request\nfrom sqlalchemy import desc, select\nfrom sqlalchemy.orm import Session\n\nfrom .config import API_KEY, APP_ENV\nfrom .db import Base, engine, get_db\nfrom .graph_intelligence import analyse_graph\nfrom .ingestion.feeds import sync_vulnerability_intelligence\nfrom .models import (\n    Asset,\n    AssetRelationship,\n    AuditEvent,\n    Evidence,\n    Observation,\n    Organisation,\n    SoftwareComponent,\n    Vulnerability,\n    VulnerabilityCPECriterion,\n)\nfrom .schemas import (\n    AssetCreate,\n    EvidenceCreate,\n    ObservationCreate,\n    OrganisationCreate,\n    RelationshipClose,\n    RelationshipCreate,\n    SoftwareComponentCreate,\n    VulnerabilityCPECriterionCreate,\n)\nfrom .scoring import calculate_risk\nfrom .security import security_middleware, verify_audit_chain\nfrom .temporal_exposure import _dt, analyse_temporal_exposure\nfrom .terrachronicle import build_chronicle\nfrom .terragraph import build_terragraph_snapshot, diff_terragraph_snapshots, query_terragraph\nfrom .vulnerability_matching import compare_cpe, parse_cpe23\n\n",
+          "end_location": {
+            "column": 1,
+            "row": 20
+          },
+          "location": {
+            "column": 1,
+            "row": 1
+          }
+        }
+      ],
+      "message": "Organize imports"
+    },
+    "location": {
+      "column": 1,
+      "row": 1
+    },
+    "message": "Import block is un-sorted or un-formatted",
+    "name": "unsorted-imports",
+    "noqa_row": 1,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/unsorted-imports"
+  },
+  {
+    "cell": null,
+    "code": "B008",
+    "end_location": {
+      "column": 83,
+      "row": 46
+    },
+    "filename": "C:\\Users\\asus\\OneDrive\\Desktop\\data science project\\TERRASCAN_9.0.3_SECURITY_ASSESSMENT_BUILD\\terrascan_assessment\\src\\terrascan\\api.py",
+    "fix": null,
+    "location": {
+      "column": 68,
+      "row": 46
+    },
+    "message": "Do not perform function call `Depends` in parameter defaults; instead, perform the call within the function, or read the default from a module-level singleton variable",
+    "name": "function-call-in-parameter-default",
+    "noqa_row": 46,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/function-call-in-parameter-default"
+  },
+  {
+    "cell": null,
+    "code": "B008",
+    "end_location": {
+      "column": 71,
+      "row": 55
+    },
+    "filename": "C:\\Users\\asus\\OneDrive\\Desktop\\data science project\\TERRASCAN_9.0.3_SECURITY_ASSESSMENT_BUILD\\terrascan_assessment\\src\\terrascan\\api.py",
+    "fix": null,
+    "location": {
+      "column": 56,
+      "row": 55
+    },
+    "message": "Do not perform function call `Depends` in parameter defaults; instead, perform the call within the function, or read the default from a module-level singleton variable",
+    "name": "function-call-in-parameter-default",
+    "noqa_row": 55,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/function-call-in-parameter-default"
+  },
+  {
+    "cell": null,
+    "code": "B008",
+    "end_location": {
+      "column": 87,
+      "row": 62
+    },
+    "filename": "C:\\Users\\asus\\OneDrive\\Desktop\\data science project\\TERRASCAN_9.0.3_SECURITY_ASSESSMENT_BUILD\\terrascan_assessment\\src\\terrascan\\api.py",
+    "fix": null,
+    "location": {
+      "column": 72,
+      "row": 62
+    },
+    "message": "Do not perform function call `Depends` in parameter defaults; instead, perform the call within the function, or read the default from a module-level singleton variable",
+    "name": "function-call-in-parameter-default",
+    "noqa_row": 62,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/function-call-in-parameter-default"
+  },
+  {
+    "cell": null,
+    "code": "BLE001",
+    "end_location": {
+      "column": 21,
+      "row": 72
+    },
+    "filename": "C:\\Users\\asus\\OneDrive\\Desktop\\data science project\\TERRASCAN_9.0.3_SECURITY_ASSESSMENT_BUILD\\terrascan_assessment\\src\\terrascan\\api.py",
+    "fix": null,
+    "location": {
+      "column": 12,
+      "row": 72
+    },
+    "message": "Do not catch blind exception: `Exception`",
+    "name": "catch-exception-or-base-exception",
+    "noqa_row": 72,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/catch-exception-or-base-exception"
+  },
+  {
+    "cell": null,
+    "code": "B008",
+    "end_location": {
+      "column": 100,
+      "row": 79
+    },
+    "filename": "C:\\Users\\asus\\OneDrive\\Desktop\\data science project\\TERRASCAN_9.0.3_SECURITY_ASSESSMENT_BUILD\\terrascan_assessment\\src\\terrascan\\api.py",
+    "fix": null,
+    "location": {
+      "column": 85,
+      "row": 79
+    },
+    "message": "Do not perform function call `Depends` in parameter defaults; instead, perform the call within the function, or read the default from a module-level singleton variable",
+    "name": "function-call-in-parameter-default",
+    "noqa_row": 79,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/function-call-in-parameter-default"
+  },
+  {
+    "cell": null,
+    "code": "B008",
+    "end_location": {
+      "column": 99,
+      "row": 93
+    },
+    "filename": "C:\\Users\\asus\\OneDrive\\Desktop\\data science project\\TERRASCAN_9.0.3_SECURITY_ASSESSMENT_BUILD\\terrascan_assessment\\src\\terrascan\\api.py",
+    "fix": null,
+    "location": {
+      "column": 84,
+      "row": 93
+    },
+    "message": "Do not perform function call `Depends` in parameter defaults; instead, perform the call within the function, or read the default from a module-level singleton variable",
+    "name": "function-call-in-parameter-default",
+    "noqa_row": 93,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/function-call-in-parameter-default"
+  },
+  {
+    "cell": null,
+    "code": "B008",
+    "end_location": {
+      "column": 99,
+      "row": 105
+    },
+    "filename": "C:\\Users\\asus\\OneDrive\\Desktop\\data science project\\TERRASCAN_9.0.3_SECURITY_ASSESSMENT_BUILD\\terrascan_assessment\\src\\terrascan\\api.py",
+    "fix": null,
+    "location": {
+      "column": 84,
+      "row": 105
+    },
+    "message": "Do not perform function call `Depends` in parameter defaults; instead, perform the call within the function, or read the default from a module-level singleton variable",
+    "name": "function-call-in-parameter-default",
+    "noqa_row": 105,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/function-call-in-parameter-default"
+  },
+  {
+    "cell": null,
+    "code": "B008",
+    "end_location": {
+      "column": 52,
+      "row": 118
+    },
+    "filename": "C:\\Users\\asus\\OneDrive\\Desktop\\data science project\\TERRASCAN_9.0.3_SECURITY_ASSESSMENT_BUILD\\terrascan_assessment\\src\\terrascan\\api.py",
+    "fix": null,
+    "location": {
+      "column": 37,
+      "row": 118
+    },
+    "message": "Do not perform function call `Depends` in parameter defaults; instead, perform the call within the function, or read the default from a module-level singleton variable",
+    "name": "function-call-in-parameter-default",
+    "noqa_row": 118,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/function-call-in-parameter-default"
+  },
+  {
+    "cell": null,
+    "code": "BLE001",
+    "end_location": {
+      "column": 21,
+      "row": 121
+    },
+    "filename": "C:\\Users\\asus\\OneDrive\\Desktop\\data science project\\TERRASCAN_9.0.3_SECURITY_ASSESSMENT_BUILD\\terrascan_assessment\\src\\terrascan\\api.py",
+    "fix": null,
+    "location": {
+      "column": 12,
+      "row": 121
+    },
+    "message": "Do not catch blind exception: `Exception`",
+    "name": "catch-exception-or-base-exception",
+    "noqa_row": 121,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/catch-exception-or-base-exception"
+  },
+  {
+    "cell": null,
+    "code": "B008",
+    "end_location": {
+      "column": 73,
+      "row": 125
+    },
+    "filename": "C:\\Users\\asus\\OneDrive\\Desktop\\data science project\\TERRASCAN_9.0.3_SECURITY_ASSESSMENT_BUILD\\terrascan_assessment\\src\\terrascan\\api.py",
+    "fix": null,
+    "location": {
+      "column": 58,
+      "row": 125
+    },
+    "message": "Do not perform function call `Depends` in parameter defaults; instead, perform the call within the function, or read the default from a module-level singleton variable",
+    "name": "function-call-in-parameter-default",
+    "noqa_row": 125,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/function-call-in-parameter-default"
+  },
+  {
+    "cell": null,
+    "code": "B008",
+    "end_location": {
+      "column": 48,
+      "row": 134
+    },
+    "filename": "C:\\Users\\asus\\OneDrive\\Desktop\\data science project\\TERRASCAN_9.0.3_SECURITY_ASSESSMENT_BUILD\\terrascan_assessment\\src\\terrascan\\api.py",
+    "fix": null,
+    "location": {
+      "column": 33,
+      "row": 134
+    },
+    "message": "Do not perform function call `Depends` in parameter defaults; instead, perform the call within the function, or read the default from a module-level singleton variable",
+    "name": "function-call-in-parameter-default",
+    "noqa_row": 134,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/function-call-in-parameter-default"
+  },
+  {
+    "cell": null,
+    "code": "B008",
+    "end_location": {
+      "column": 101,
+      "row": 144
+    },
+    "filename": "C:\\Users\\asus\\OneDrive\\Desktop\\data science project\\TERRASCAN_9.0.3_SECURITY_ASSESSMENT_BUILD\\terrascan_assessment\\src\\terrascan\\api.py",
+    "fix": null,
+    "location": {
+      "column": 86,
+      "row": 144
+    },
+    "message": "Do not perform function call `Depends` in parameter defaults; instead, perform the call within the function, or read the default from a module-level singleton variable",
+    "name": "function-call-in-parameter-default",
+    "noqa_row": 144,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/function-call-in-parameter-default"
+  },
+  {
+    "cell": null,
+    "code": "BLE001",
+    "end_location": {
+      "column": 21,
+      "row": 160
+    },
+    "filename": "C:\\Users\\asus\\OneDrive\\Desktop\\data science project\\TERRASCAN_9.0.3_SECURITY_ASSESSMENT_BUILD\\terrascan_assessment\\src\\terrascan\\api.py",
+    "fix": null,
+    "location": {
+      "column": 12,
+      "row": 160
+    },
+    "message": "Do not catch blind exception: `Exception`",
+    "name": "catch-exception-or-base-exception",
+    "noqa_row": 160,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/catch-exception-or-base-exception"
+  },
+  {
+    "cell": null,
+    "code": "B008",
+    "end_location": {
+      "column": 135,
+      "row": 167
+    },
+    "filename": "C:\\Users\\asus\\OneDrive\\Desktop\\data science project\\TERRASCAN_9.0.3_SECURITY_ASSESSMENT_BUILD\\terrascan_assessment\\src\\terrascan\\api.py",
+    "fix": null,
+    "location": {
+      "column": 120,
+      "row": 167
+    },
+    "message": "Do not perform function call `Depends` in parameter defaults; instead, perform the call within the function, or read the default from a module-level singleton variable",
+    "name": "function-call-in-parameter-default",
+    "noqa_row": 167,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/function-call-in-parameter-default"
+  },
+  {
+    "cell": null,
+    "code": "B008",
+    "end_location": {
+      "column": 75,
+      "row": 188
+    },
+    "filename": "C:\\Users\\asus\\OneDrive\\Desktop\\data science project\\TERRASCAN_9.0.3_SECURITY_ASSESSMENT_BUILD\\terrascan_assessment\\src\\terrascan\\api.py",
+    "fix": null,
+    "location": {
+      "column": 60,
+      "row": 188
+    },
+    "message": "Do not perform function call `Depends` in parameter defaults; instead, perform the call within the function, or read the default from a module-level singleton variable",
+    "name": "function-call-in-parameter-default",
+    "noqa_row": 188,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/function-call-in-parameter-default"
+  },
+  {
+    "cell": null,
+    "code": "B008",
+    "end_location": {
+      "column": 93,
+      "row": 199
+    },
+    "filename": "C:\\Users\\asus\\OneDrive\\Desktop\\data science project\\TERRASCAN_9.0.3_SECURITY_ASSESSMENT_BUILD\\terrascan_assessment\\src\\terrascan\\api.py",
+    "fix": null,
+    "location": {
+      "column": 78,
+      "row": 199
+    },
+    "message": "Do not perform function call `Depends` in parameter defaults; instead, perform the call within the function, or read the default from a module-level singleton variable",
+    "name": "function-call-in-parameter-default",
+    "noqa_row": 199,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/function-call-in-parameter-default"
+  },
+  {
+    "cell": null,
+    "code": "B008",
+    "end_location": {
+      "column": 88,
+      "row": 216
+    },
+    "filename": "C:\\Users\\asus\\OneDrive\\Desktop\\data science project\\TERRASCAN_9.0.3_SECURITY_ASSESSMENT_BUILD\\terrascan_assessment\\src\\terrascan\\api.py",
+    "fix": null,
+    "location": {
+      "column": 73,
+      "row": 216
+    },
+    "message": "Do not perform function call `Depends` in parameter defaults; instead, perform the call within the function, or read the default from a module-level singleton variable",
+    "name": "function-call-in-parameter-default",
+    "noqa_row": 216,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/function-call-in-parameter-default"
+  },
+  {
+    "cell": null,
+    "code": "B008",
+    "end_location": {
+      "column": 82,
+      "row": 223
+    },
+    "filename": "C:\\Users\\asus\\OneDrive\\Desktop\\data science project\\TERRASCAN_9.0.3_SECURITY_ASSESSMENT_BUILD\\terrascan_assessment\\src\\terrascan\\api.py",
+    "fix": null,
+    "location": {
+      "column": 67,
+      "row": 223
+    },
+    "message": "Do not perform function call `Depends` in parameter defaults; instead, perform the call within the function, or read the default from a module-level singleton variable",
+    "name": "function-call-in-parameter-default",
+    "noqa_row": 223,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/function-call-in-parameter-default"
+  },
+  {
+    "cell": null,
+    "code": "B008",
+    "end_location": {
+      "column": 71,
+      "row": 233
+    },
+    "filename": "C:\\Users\\asus\\OneDrive\\Desktop\\data science project\\TERRASCAN_9.0.3_SECURITY_ASSESSMENT_BUILD\\terrascan_assessment\\src\\terrascan\\api.py",
+    "fix": null,
+    "location": {
+      "column": 56,
+      "row": 233
+    },
+    "message": "Do not perform function call `Depends` in parameter defaults; instead, perform the call within the function, or read the default from a module-level singleton variable",
+    "name": "function-call-in-parameter-default",
+    "noqa_row": 233,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/function-call-in-parameter-default"
+  },
+  {
+    "cell": null,
+    "code": "B008",
+    "end_location": {
+      "column": 81,
+      "row": 252
+    },
+    "filename": "C:\\Users\\asus\\OneDrive\\Desktop\\data science project\\TERRASCAN_9.0.3_SECURITY_ASSESSMENT_BUILD\\terrascan_assessment\\src\\terrascan\\api.py",
+    "fix": null,
+    "location": {
+      "column": 66,
+      "row": 252
+    },
+    "message": "Do not perform function call `Depends` in parameter defaults; instead, perform the call within the function, or read the default from a module-level singleton variable",
+    "name": "function-call-in-parameter-default",
+    "noqa_row": 252,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/function-call-in-parameter-default"
+  },
+  {
+    "cell": null,
+    "code": "B008",
+    "end_location": {
+      "column": 83,
+      "row": 301
+    },
+    "filename": "C:\\Users\\asus\\OneDrive\\Desktop\\data science project\\TERRASCAN_9.0.3_SECURITY_ASSESSMENT_BUILD\\terrascan_assessment\\src\\terrascan\\api.py",
+    "fix": null,
+    "location": {
+      "column": 68,
+      "row": 301
+    },
+    "message": "Do not perform function call `Depends` in parameter defaults; instead, perform the call within the function, or read the default from a module-level singleton variable",
+    "name": "function-call-in-parameter-default",
+    "noqa_row": 301,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/function-call-in-parameter-default"
+  },
+  {
+    "cell": null,
+    "code": "B008",
+    "end_location": {
+      "column": 76,
+      "row": 314
+    },
+    "filename": "C:\\Users\\asus\\OneDrive\\Desktop\\data science project\\TERRASCAN_9.0.3_SECURITY_ASSESSMENT_BUILD\\terrascan_assessment\\src\\terrascan\\api.py",
+    "fix": null,
+    "location": {
+      "column": 61,
+      "row": 314
+    },
+    "message": "Do not perform function call `Depends` in parameter defaults; instead, perform the call within the function, or read the default from a module-level singleton variable",
+    "name": "function-call-in-parameter-default",
+    "noqa_row": 314,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/function-call-in-parameter-default"
+  },
+  {
+    "cell": null,
+    "code": "B008",
+    "end_location": {
+      "column": 79,
+      "row": 332
+    },
+    "filename": "C:\\Users\\asus\\OneDrive\\Desktop\\data science project\\TERRASCAN_9.0.3_SECURITY_ASSESSMENT_BUILD\\terrascan_assessment\\src\\terrascan\\api.py",
+    "fix": null,
+    "location": {
+      "column": 64,
+      "row": 332
+    },
+    "message": "Do not perform function call `Depends` in parameter defaults; instead, perform the call within the function, or read the default from a module-level singleton variable",
+    "name": "function-call-in-parameter-default",
+    "noqa_row": 332,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/function-call-in-parameter-default"
+  },
+  {
+    "cell": null,
+    "code": "B008",
+    "end_location": {
+      "column": 57,
+      "row": 345
+    },
+    "filename": "C:\\Users\\asus\\OneDrive\\Desktop\\data science project\\TERRASCAN_9.0.3_SECURITY_ASSESSMENT_BUILD\\terrascan_assessment\\src\\terrascan\\api.py",
+    "fix": null,
+    "location": {
+      "column": 42,
+      "row": 345
+    },
+    "message": "Do not perform function call `Depends` in parameter defaults; instead, perform the call within the function, or read the default from a module-level singleton variable",
+    "name": "function-call-in-parameter-default",
+    "noqa_row": 345,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/function-call-in-parameter-default"
+  },
+  {
+    "cell": null,
+    "code": "B008",
+    "end_location": {
+      "column": 129,
+      "row": 381
+    },
+    "filename": "C:\\Users\\asus\\OneDrive\\Desktop\\data science project\\TERRASCAN_9.0.3_SECURITY_ASSESSMENT_BUILD\\terrascan_assessment\\src\\terrascan\\api.py",
+    "fix": null,
+    "location": {
+      "column": 114,
+      "row": 381
+    },
+    "message": "Do not perform function call `Depends` in parameter defaults; instead, perform the call within the function, or read the default from a module-level singleton variable",
+    "name": "function-call-in-parameter-default",
+    "noqa_row": 381,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/function-call-in-parameter-default"
+  },
+  {
+    "cell": null,
+    "code": "BLE001",
+    "end_location": {
+      "column": 21,
+      "row": 399
+    },
+    "filename": "C:\\Users\\asus\\OneDrive\\Desktop\\data science project\\TERRASCAN_9.0.3_SECURITY_ASSESSMENT_BUILD\\terrascan_assessment\\src\\terrascan\\api.py",
+    "fix": null,
+    "location": {
+      "column": 12,
+      "row": 399
+    },
+    "message": "Do not catch blind exception: `Exception`",
+    "name": "catch-exception-or-base-exception",
+    "noqa_row": 399,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/catch-exception-or-base-exception"
+  },
+  {
+    "cell": null,
+    "code": "B008",
+    "end_location": {
+      "column": 121,
+      "row": 408
+    },
+    "filename": "C:\\Users\\asus\\OneDrive\\Desktop\\data science project\\TERRASCAN_9.0.3_SECURITY_ASSESSMENT_BUILD\\terrascan_assessment\\src\\terrascan\\api.py",
+    "fix": null,
+    "location": {
+      "column": 106,
+      "row": 408
+    },
+    "message": "Do not perform function call `Depends` in parameter defaults; instead, perform the call within the function, or read the default from a module-level singleton variable",
+    "name": "function-call-in-parameter-default",
+    "noqa_row": 408,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/function-call-in-parameter-default"
+  },
+  {
+    "cell": null,
+    "code": "B008",
+    "end_location": {
+      "column": 84,
+      "row": 429
+    },
+    "filename": "C:\\Users\\asus\\OneDrive\\Desktop\\data science project\\TERRASCAN_9.0.3_SECURITY_ASSESSMENT_BUILD\\terrascan_assessment\\src\\terrascan\\api.py",
+    "fix": null,
+    "location": {
+      "column": 69,
+      "row": 429
+    },
+    "message": "Do not perform function call `Depends` in parameter defaults; instead, perform the call within the function, or read the default from a module-level singleton variable",
+    "name": "function-call-in-parameter-default",
+    "noqa_row": 429,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/function-call-in-parameter-default"
+  },
+  {
+    "cell": null,
+    "code": "B008",
+    "end_location": {
+      "column": 62,
+      "row": 475
+    },
+    "filename": "C:\\Users\\asus\\OneDrive\\Desktop\\data science project\\TERRASCAN_9.0.3_SECURITY_ASSESSMENT_BUILD\\terrascan_assessment\\src\\terrascan\\api.py",
+    "fix": null,
+    "location": {
+      "column": 47,
+      "row": 475
+    },
+    "message": "Do not perform function call `Depends` in parameter defaults; instead, perform the call within the function, or read the default from a module-level singleton variable",
+    "name": "function-call-in-parameter-default",
+    "noqa_row": 475,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/function-call-in-parameter-default"
+  },
+  {
+    "cell": null,
+    "code": "B008",
+    "end_location": {
+      "column": 70,
+      "row": 541
+    },
+    "filename": "C:\\Users\\asus\\OneDrive\\Desktop\\data science project\\TERRASCAN_9.0.3_SECURITY_ASSESSMENT_BUILD\\terrascan_assessment\\src\\terrascan\\api.py",
+    "fix": null,
+    "location": {
+      "column": 55,
+      "row": 541
+    },
+    "message": "Do not perform function call `Depends` in parameter defaults; instead, perform the call within the function, or read the default from a module-level singleton variable",
+    "name": "function-call-in-parameter-default",
+    "noqa_row": 541,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/function-call-in-parameter-default"
+  },
+  {
+    "cell": null,
+    "code": "B008",
+    "end_location": {
+      "column": 54,
+      "row": 551
+    },
+    "filename": "C:\\Users\\asus\\OneDrive\\Desktop\\data science project\\TERRASCAN_9.0.3_SECURITY_ASSESSMENT_BUILD\\terrascan_assessment\\src\\terrascan\\api.py",
+    "fix": null,
+    "location": {
+      "column": 39,
+      "row": 551
+    },
+    "message": "Do not perform function call `Depends` in parameter defaults; instead, perform the call within the function, or read the default from a module-level singleton variable",
+    "name": "function-call-in-parameter-default",
+    "noqa_row": 551,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/function-call-in-parameter-default"
+  },
+  {
+    "cell": null,
+    "code": "I001",
+    "end_location": {
+      "column": 49,
+      "row": 17
+    },
+    "filename": "C:\\Users\\asus\\OneDrive\\Desktop\\data science project\\TERRASCAN_9.0.3_SECURITY_ASSESSMENT_BUILD\\terrascan_assessment\\src\\terrascan\\benchmark.py",
+    "fix": {
+      "applicability": "safe",
+      "edits": [
+        {
+          "content": "from __future__ import annotations\n\nimport json\nfrom pathlib import Path\n\nimport pandas as pd\nfrom sklearn.compose import ColumnTransformer\nfrom sklearn.impute import SimpleImputer\nfrom sklearn.linear_model import LogisticRegression\nfrom sklearn.metrics import (\n    average_precision_score,\n    classification_report,\n    confusion_matrix,\n    precision_recall_curve,\n    roc_auc_score,\n)\nfrom sklearn.model_selection import train_test_split\nfrom sklearn.pipeline import Pipeline\nfrom sklearn.preprocessing import StandardScaler\n\n",
+          "end_location": {
+            "column": 1,
+            "row": 19
+          },
+          "location": {
+            "column": 1,
+            "row": 6
+          }
+        }
+      ],
+      "message": "Organize imports"
+    },
+    "location": {
+      "column": 1,
+      "row": 6
+    },
+    "message": "Import block is un-sorted or un-formatted",
+    "name": "unsorted-imports",
+    "noqa_row": 6,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/unsorted-imports"
+  },
+  {
+    "cell": null,
+    "code": "F401",
+    "end_location": {
+      "column": 46,
+      "row": 10
+    },
+    "filename": "C:\\Users\\asus\\OneDrive\\Desktop\\data science project\\TERRASCAN_9.0.3_SECURITY_ASSESSMENT_BUILD\\terrascan_assessment\\src\\terrascan\\benchmark.py",
+    "fix": {
+      "applicability": "safe",
+      "edits": [
+        {
+          "content": "",
+          "end_location": {
+            "column": 1,
+            "row": 11
+          },
+          "location": {
+            "column": 1,
+            "row": 10
+          }
+        }
+      ],
+      "message": "Remove unused import: `sklearn.compose.ColumnTransformer`"
+    },
+    "location": {
+      "column": 29,
+      "row": 10
+    },
+    "message": "`sklearn.compose.ColumnTransformer` imported but unused",
+    "name": "unused-import",
+    "noqa_row": 10,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/unused-import"
+  },
+  {
+    "cell": null,
+    "code": "F401",
+    "end_location": {
+      "column": 85,
+      "row": 14
+    },
+    "filename": "C:\\Users\\asus\\OneDrive\\Desktop\\data science project\\TERRASCAN_9.0.3_SECURITY_ASSESSMENT_BUILD\\terrascan_assessment\\src\\terrascan\\benchmark.py",
+    "fix": {
+      "applicability": "safe",
+      "edits": [
+        {
+          "content": "from sklearn.metrics import (average_precision_score, classification_report,\n                             confusion_matrix, roc_auc_score)",
+          "end_location": {
+            "column": 86,
+            "row": 14
+          },
+          "location": {
+            "column": 1,
+            "row": 13
+          }
+        }
+      ],
+      "message": "Remove unused import: `sklearn.metrics.precision_recall_curve`"
+    },
+    "location": {
+      "column": 63,
+      "row": 14
+    },
+    "message": "`sklearn.metrics.precision_recall_curve` imported but unused",
+    "name": "unused-import",
+    "noqa_row": 14,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/unused-import"
+  },
+  {
+    "cell": null,
+    "code": "RUF046",
+    "end_location": {
+      "column": 39,
+      "row": 43
+    },
+    "filename": "C:\\Users\\asus\\OneDrive\\Desktop\\data science project\\TERRASCAN_9.0.3_SECURITY_ASSESSMENT_BUILD\\terrascan_assessment\\src\\terrascan\\benchmark.py",
+    "fix": {
+      "applicability": "safe",
+      "edits": [
+        {
+          "content": "len(frame)",
+          "end_location": {
+            "column": 39,
+            "row": 43
+          },
+          "location": {
+            "column": 24,
+            "row": 43
+          }
+        }
+      ],
+      "message": "Remove unnecessary `int` call"
+    },
+    "location": {
+      "column": 24,
+      "row": 43
+    },
+    "message": "Value being cast to `int` is already an integer",
+    "name": "unnecessary-cast-to-int",
+    "noqa_row": 43,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/unnecessary-cast-to-int"
+  },
+  {
+    "cell": null,
+    "code": "RUF046",
+    "end_location": {
+      "column": 72,
+      "row": 43
+    },
+    "filename": "C:\\Users\\asus\\OneDrive\\Desktop\\data science project\\TERRASCAN_9.0.3_SECURITY_ASSESSMENT_BUILD\\terrascan_assessment\\src\\terrascan\\benchmark.py",
+    "fix": {
+      "applicability": "safe",
+      "edits": [
+        {
+          "content": "len(X_train)",
+          "end_location": {
+            "column": 72,
+            "row": 43
+          },
+          "location": {
+            "column": 55,
+            "row": 43
+          }
+        }
+      ],
+      "message": "Remove unnecessary `int` call"
+    },
+    "location": {
+      "column": 55,
+      "row": 43
+    },
+    "message": "Value being cast to `int` is already an integer",
+    "name": "unnecessary-cast-to-int",
+    "noqa_row": 43,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/unnecessary-cast-to-int"
+  },
+  {
+    "cell": null,
+    "code": "RUF046",
+    "end_location": {
+      "column": 45,
+      "row": 44
+    },
+    "filename": "C:\\Users\\asus\\OneDrive\\Desktop\\data science project\\TERRASCAN_9.0.3_SECURITY_ASSESSMENT_BUILD\\terrascan_assessment\\src\\terrascan\\benchmark.py",
+    "fix": {
+      "applicability": "safe",
+      "edits": [
+        {
+          "content": "len(X_test)",
+          "end_location": {
+            "column": 45,
+            "row": 44
+          },
+          "location": {
+            "column": 29,
+            "row": 44
+          }
+        }
+      ],
+      "message": "Remove unnecessary `int` call"
+    },
+    "location": {
+      "column": 29,
+      "row": 44
+    },
+    "message": "Value being cast to `int` is already an integer",
+    "name": "unnecessary-cast-to-int",
+    "noqa_row": 44,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/unnecessary-cast-to-int"
+  },
+  {
+    "cell": null,
+    "code": "I001",
+    "end_location": {
+      "column": 61,
+      "row": 3
+    },
+    "filename": "C:\\Users\\asus\\OneDrive\\Desktop\\data science project\\TERRASCAN_9.0.3_SECURITY_ASSESSMENT_BUILD\\terrascan_assessment\\src\\terrascan\\cli.py",
+    "fix": {
+      "applicability": "safe",
+      "edits": [
+        {
+          "content": "import argparse\n\nfrom .db import Base, SessionLocal, engine\nfrom .ingestion.feeds import sync_vulnerability_intelligence\n\n\n",
+          "end_location": {
+            "column": 1,
+            "row": 5
+          },
+          "location": {
+            "column": 1,
+            "row": 1
+          }
+        }
+      ],
+      "message": "Organize imports"
+    },
+    "location": {
+      "column": 1,
+      "row": 1
+    },
+    "message": "Import block is un-sorted or un-formatted",
+    "name": "unsorted-imports",
+    "noqa_row": 1,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/unsorted-imports"
+  },
+  {
+    "cell": null,
+    "code": "I001",
+    "end_location": {
+      "column": 31,
+      "row": 3
+    },
+    "filename": "C:\\Users\\asus\\OneDrive\\Desktop\\data science project\\TERRASCAN_9.0.3_SECURITY_ASSESSMENT_BUILD\\terrascan_assessment\\src\\terrascan\\config.py",
+    "fix": {
+      "applicability": "safe",
+      "edits": [
+        {
+          "content": "import os\nfrom pathlib import Path\n\nfrom dotenv import load_dotenv\n\n",
+          "end_location": {
+            "column": 1,
+            "row": 5
+          },
+          "location": {
+            "column": 1,
+            "row": 1
+          }
+        }
+      ],
+      "message": "Organize imports"
+    },
+    "location": {
+      "column": 1,
+      "row": 1
+    },
+    "message": "Import block is un-sorted or un-formatted",
+    "name": "unsorted-imports",
+    "noqa_row": 1,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/unsorted-imports"
+  },
+  {
+    "cell": null,
+    "code": "I001",
+    "end_location": {
+      "column": 34,
+      "row": 6
+    },
+    "filename": "C:\\Users\\asus\\OneDrive\\Desktop\\data science project\\TERRASCAN_9.0.3_SECURITY_ASSESSMENT_BUILD\\terrascan_assessment\\src\\terrascan\\dashboard.py",
+    "fix": {
+      "applicability": "safe",
+      "edits": [
+        {
+          "content": "import os\n\nimport pandas as pd\nimport plotly.express as px\nimport plotly.graph_objects as go\nimport requests\nimport streamlit as st\n\n",
+          "end_location": {
+            "column": 1,
+            "row": 8
+          },
+          "location": {
+            "column": 1,
+            "row": 1
+          }
+        }
+      ],
+      "message": "Organize imports"
+    },
+    "location": {
+      "column": 1,
+      "row": 1
+    },
+    "message": "Import block is un-sorted or un-formatted",
+    "name": "unsorted-imports",
+    "noqa_row": 1,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/unsorted-imports"
+  },
+  {
+    "cell": null,
+    "code": "BLE001",
+    "end_location": {
+      "column": 21,
+      "row": 23
+    },
+    "filename": "C:\\Users\\asus\\OneDrive\\Desktop\\data science project\\TERRASCAN_9.0.3_SECURITY_ASSESSMENT_BUILD\\terrascan_assessment\\src\\terrascan\\dashboard.py",
+    "fix": null,
+    "location": {
+      "column": 12,
+      "row": 23
+    },
+    "message": "Do not catch blind exception: `Exception`",
+    "name": "catch-exception-or-base-exception",
+    "noqa_row": 23,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/catch-exception-or-base-exception"
+  },
+  {
+    "cell": null,
+    "code": "BLE001",
+    "end_location": {
+      "column": 25,
+      "row": 71
+    },
+    "filename": "C:\\Users\\asus\\OneDrive\\Desktop\\data science project\\TERRASCAN_9.0.3_SECURITY_ASSESSMENT_BUILD\\terrascan_assessment\\src\\terrascan\\dashboard.py",
+    "fix": null,
+    "location": {
+      "column": 16,
+      "row": 71
+    },
+    "message": "Do not catch blind exception: `Exception`",
+    "name": "catch-exception-or-base-exception",
+    "noqa_row": 71,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/catch-exception-or-base-exception"
+  },
+  {
+    "cell": null,
+    "code": "BLE001",
+    "end_location": {
+      "column": 25,
+      "row": 90
+    },
+    "filename": "C:\\Users\\asus\\OneDrive\\Desktop\\data science project\\TERRASCAN_9.0.3_SECURITY_ASSESSMENT_BUILD\\terrascan_assessment\\src\\terrascan\\dashboard.py",
+    "fix": null,
+    "location": {
+      "column": 16,
+      "row": 90
+    },
+    "message": "Do not catch blind exception: `Exception`",
+    "name": "catch-exception-or-base-exception",
+    "noqa_row": 90,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/catch-exception-or-base-exception"
+  },
+  {
+    "cell": null,
+    "code": "BLE001",
+    "end_location": {
+      "column": 29,
+      "row": 109
+    },
+    "filename": "C:\\Users\\asus\\OneDrive\\Desktop\\data science project\\TERRASCAN_9.0.3_SECURITY_ASSESSMENT_BUILD\\terrascan_assessment\\src\\terrascan\\dashboard.py",
+    "fix": null,
+    "location": {
+      "column": 20,
+      "row": 109
+    },
+    "message": "Do not catch blind exception: `Exception`",
+    "name": "catch-exception-or-base-exception",
+    "noqa_row": 109,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/catch-exception-or-base-exception"
+  },
+  {
+    "cell": null,
+    "code": "BLE001",
+    "end_location": {
+      "column": 29,
+      "row": 134
+    },
+    "filename": "C:\\Users\\asus\\OneDrive\\Desktop\\data science project\\TERRASCAN_9.0.3_SECURITY_ASSESSMENT_BUILD\\terrascan_assessment\\src\\terrascan\\dashboard.py",
+    "fix": null,
+    "location": {
+      "column": 20,
+      "row": 134
+    },
+    "message": "Do not catch blind exception: `Exception`",
+    "name": "catch-exception-or-base-exception",
+    "noqa_row": 134,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/catch-exception-or-base-exception"
+  },
+  {
+    "cell": null,
+    "code": "C408",
+    "end_location": {
+      "column": 60,
+      "row": 178
+    },
+    "filename": "C:\\Users\\asus\\OneDrive\\Desktop\\data science project\\TERRASCAN_9.0.3_SECURITY_ASSESSMENT_BUILD\\terrascan_assessment\\src\\terrascan\\dashboard.py",
+    "fix": {
+      "applicability": "unsafe",
+      "edits": [
+        {
+          "content": "{\"width\": 2, \"color\": color}",
+          "end_location": {
+            "column": 60,
+            "row": 178
+          },
+          "location": {
+            "column": 34,
+            "row": 178
+          }
+        }
+      ],
+      "message": "Rewrite as a literal"
+    },
+    "location": {
+      "column": 34,
+      "row": 178
+    },
+    "message": "Unnecessary `dict()` call (rewrite as a literal)",
+    "name": "unnecessary-collection-call",
+    "noqa_row": 178,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/unnecessary-collection-call"
+  },
+  {
+    "cell": null,
+    "code": "C408",
+    "end_location": {
+      "column": 22,
+      "row": 194
+    },
+    "filename": "C:\\Users\\asus\\OneDrive\\Desktop\\data science project\\TERRASCAN_9.0.3_SECURITY_ASSESSMENT_BUILD\\terrascan_assessment\\src\\terrascan\\dashboard.py",
+    "fix": {
+      "applicability": "unsafe",
+      "edits": [
+        {
+          "content": "{\n                        \"size\": [12 + n[\"criticality\"] * 3 for n in nodes],\n                        \"color\": [n[\"temporal_exposure_score\"] for n in nodes],\n                        \"colorscale\": \"YlOrRd\",\n                        \"showscale\": True,\n                        \"colorbar\": dict(title=\"Exposure\"),\n                    }",
+          "end_location": {
+            "column": 22,
+            "row": 194
+          },
+          "location": {
+            "column": 28,
+            "row": 188
+          }
+        }
+      ],
+      "message": "Rewrite as a literal"
+    },
+    "location": {
+      "column": 28,
+      "row": 188
+    },
+    "message": "Unnecessary `dict()` call (rewrite as a literal)",
+    "name": "unnecessary-collection-call",
+    "noqa_row": 188,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/unnecessary-collection-call"
+  },
+  {
+    "cell": null,
+    "code": "C408",
+    "end_location": {
+      "column": 56,
+      "row": 193
+    },
+    "filename": "C:\\Users\\asus\\OneDrive\\Desktop\\data science project\\TERRASCAN_9.0.3_SECURITY_ASSESSMENT_BUILD\\terrascan_assessment\\src\\terrascan\\dashboard.py",
+    "fix": {
+      "applicability": "unsafe",
+      "edits": [
+        {
+          "content": "{\"title\": \"Exposure\"}",
+          "end_location": {
+            "column": 56,
+            "row": 193
+          },
+          "location": {
+            "column": 34,
+            "row": 193
+          }
+        }
+      ],
+      "message": "Rewrite as a literal"
+    },
+    "location": {
+      "column": 34,
+      "row": 193
+    },
+    "message": "Unnecessary `dict()` call (rewrite as a literal)",
+    "name": "unnecessary-collection-call",
+    "noqa_row": 193,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/unnecessary-collection-call"
+  },
+  {
+    "cell": null,
+    "code": "C408",
+    "end_location": {
+      "column": 46,
+      "row": 205
+    },
+    "filename": "C:\\Users\\asus\\OneDrive\\Desktop\\data science project\\TERRASCAN_9.0.3_SECURITY_ASSESSMENT_BUILD\\terrascan_assessment\\src\\terrascan\\dashboard.py",
+    "fix": {
+      "applicability": "unsafe",
+      "edits": [
+        {
+          "content": "{\"visible\": False}",
+          "end_location": {
+            "column": 46,
+            "row": 205
+          },
+          "location": {
+            "column": 27,
+            "row": 205
+          }
+        }
+      ],
+      "message": "Rewrite as a literal"
+    },
+    "location": {
+      "column": 27,
+      "row": 205
+    },
+    "message": "Unnecessary `dict()` call (rewrite as a literal)",
+    "name": "unnecessary-collection-call",
+    "noqa_row": 205,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/unnecessary-collection-call"
+  },
+  {
+    "cell": null,
+    "code": "C408",
+    "end_location": {
+      "column": 46,
+      "row": 206
+    },
+    "filename": "C:\\Users\\asus\\OneDrive\\Desktop\\data science project\\TERRASCAN_9.0.3_SECURITY_ASSESSMENT_BUILD\\terrascan_assessment\\src\\terrascan\\dashboard.py",
+    "fix": {
+      "applicability": "unsafe",
+      "edits": [
+        {
+          "content": "{\"visible\": False}",
+          "end_location": {
+            "column": 46,
+            "row": 206
+          },
+          "location": {
+            "column": 27,
+            "row": 206
+          }
+        }
+      ],
+      "message": "Rewrite as a literal"
+    },
+    "location": {
+      "column": 27,
+      "row": 206
+    },
+    "message": "Unnecessary `dict()` call (rewrite as a literal)",
+    "name": "unnecessary-collection-call",
+    "noqa_row": 206,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/unnecessary-collection-call"
+  },
+  {
+    "cell": null,
+    "code": "C408",
+    "end_location": {
+      "column": 56,
+      "row": 207
+    },
+    "filename": "C:\\Users\\asus\\OneDrive\\Desktop\\data science project\\TERRASCAN_9.0.3_SECURITY_ASSESSMENT_BUILD\\terrascan_assessment\\src\\terrascan\\dashboard.py",
+    "fix": {
+      "applicability": "unsafe",
+      "edits": [
+        {
+          "content": "{\"l\": 10, \"r\": 10, \"t\": 25, \"b\": 10}",
+          "end_location": {
+            "column": 56,
+            "row": 207
+          },
+          "location": {
+            "column": 28,
+            "row": 207
+          }
+        }
+      ],
+      "message": "Rewrite as a literal"
+    },
+    "location": {
+      "column": 28,
+      "row": 207
+    },
+    "message": "Unnecessary `dict()` call (rewrite as a literal)",
+    "name": "unnecessary-collection-call",
+    "noqa_row": 207,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/unnecessary-collection-call"
+  },
+  {
+    "cell": null,
+    "code": "BLE001",
+    "end_location": {
+      "column": 33,
+      "row": 285
+    },
+    "filename": "C:\\Users\\asus\\OneDrive\\Desktop\\data science project\\TERRASCAN_9.0.3_SECURITY_ASSESSMENT_BUILD\\terrascan_assessment\\src\\terrascan\\dashboard.py",
+    "fix": null,
+    "location": {
+      "column": 24,
+      "row": 285
+    },
+    "message": "Do not catch blind exception: `Exception`",
+    "name": "catch-exception-or-base-exception",
+    "noqa_row": 285,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/catch-exception-or-base-exception"
+  },
+  {
+    "cell": null,
+    "code": "I001",
+    "end_location": {
+      "column": 42,
+      "row": 4
+    },
+    "filename": "C:\\Users\\asus\\OneDrive\\Desktop\\data science project\\TERRASCAN_9.0.3_SECURITY_ASSESSMENT_BUILD\\terrascan_assessment\\src\\terrascan\\db.py",
+    "fix": {
+      "applicability": "safe",
+      "edits": [
+        {
+          "content": "from fastapi import HTTPException, Request\nfrom sqlalchemy import create_engine, select, text\nfrom sqlalchemy.orm import DeclarativeBase, sessionmaker\n\nfrom .config import APP_ENV, DATABASE_URL\n\n",
+          "end_location": {
+            "column": 1,
+            "row": 6
+          },
+          "location": {
+            "column": 1,
+            "row": 1
+          }
+        }
+      ],
+      "message": "Organize imports"
+    },
+    "location": {
+      "column": 1,
+      "row": 1
+    },
+    "message": "Import block is un-sorted or un-formatted",
+    "name": "unsorted-imports",
+    "noqa_row": 1,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/unsorted-imports"
+  },
+  {
+    "cell": null,
+    "code": "BLE001",
+    "end_location": {
+      "column": 29,
+      "row": 58
+    },
+    "filename": "C:\\Users\\asus\\OneDrive\\Desktop\\data science project\\TERRASCAN_9.0.3_SECURITY_ASSESSMENT_BUILD\\terrascan_assessment\\src\\terrascan\\db.py",
+    "fix": null,
+    "location": {
+      "column": 20,
+      "row": 58
+    },
+    "message": "Do not catch blind exception: `Exception`",
+    "name": "catch-exception-or-base-exception",
+    "noqa_row": 58,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/catch-exception-or-base-exception"
+  },
+  {
+    "cell": null,
+    "code": "I001",
+    "end_location": {
+      "column": 22,
+      "row": 3
+    },
+    "filename": "C:\\Users\\asus\\OneDrive\\Desktop\\data science project\\TERRASCAN_9.0.3_SECURITY_ASSESSMENT_BUILD\\terrascan_assessment\\src\\terrascan\\graph_intelligence.py",
+    "fix": {
+      "applicability": "safe",
+      "edits": [
+        {
+          "content": "from __future__ import annotations\n\nimport networkx as nx\n\n\n",
+          "end_location": {
+            "column": 1,
+            "row": 6
+          },
+          "location": {
+            "column": 1,
+            "row": 2
+          }
+        }
+      ],
+      "message": "Organize imports"
+    },
+    "location": {
+      "column": 1,
+      "row": 2
+    },
+    "message": "Import block is un-sorted or un-formatted",
+    "name": "unsorted-imports",
+    "noqa_row": 2,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/unsorted-imports"
+  },
+  {
+    "cell": null,
+    "code": "I001",
+    "end_location": {
+      "column": 70,
+      "row": 4
+    },
+    "filename": "C:\\Users\\asus\\OneDrive\\Desktop\\data science project\\TERRASCAN_9.0.3_SECURITY_ASSESSMENT_BUILD\\terrascan_assessment\\src\\terrascan\\ingestion\\feeds.py",
+    "fix": {
+      "applicability": "safe",
+      "edits": [
+        {
+          "content": "import json\nfrom datetime import datetime, timezone\n\nimport requests\n\nfrom ..config import CISA_KEV_URL, EPSS_URL, RAW_DIR, REQUEST_TIMEOUT\n\n\n",
+          "end_location": {
+            "column": 1,
+            "row": 6
+          },
+          "location": {
+            "column": 1,
+            "row": 1
+          }
+        }
+      ],
+      "message": "Organize imports"
+    },
+    "location": {
+      "column": 1,
+      "row": 1
+    },
+    "message": "Import block is un-sorted or un-formatted",
+    "name": "unsorted-imports",
+    "noqa_row": 1,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/unsorted-imports"
+  },
+  {
+    "cell": null,
+    "code": "TRY004",
+    "end_location": {
+      "column": 64,
+      "row": 15
+    },
+    "filename": "C:\\Users\\asus\\OneDrive\\Desktop\\data science project\\TERRASCAN_9.0.3_SECURITY_ASSESSMENT_BUILD\\terrascan_assessment\\src\\terrascan\\ingestion\\feeds.py",
+    "fix": null,
+    "location": {
+      "column": 9,
+      "row": 15
+    },
+    "message": "Prefer `TypeError` exception for invalid type",
+    "name": "type-check-without-type-error",
+    "noqa_row": 15,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/type-check-without-type-error"
+  },
+  {
+    "cell": null,
+    "code": "I001",
+    "end_location": {
+      "column": 21,
+      "row": 4
+    },
+    "filename": "C:\\Users\\asus\\OneDrive\\Desktop\\data science project\\TERRASCAN_9.0.3_SECURITY_ASSESSMENT_BUILD\\terrascan_assessment\\src\\terrascan\\models.py",
+    "fix": {
+      "applicability": "safe",
+      "edits": [
+        {
+          "content": "from datetime import datetime, timezone\n\nfrom sqlalchemy import Boolean, DateTime, Float, ForeignKey, Integer, String, Text, UniqueConstraint\nfrom sqlalchemy.orm import Mapped, mapped_column, relationship\n\nfrom .db import Base\n\n\n",
+          "end_location": {
+            "column": 1,
+            "row": 6
+          },
+          "location": {
+            "column": 1,
+            "row": 1
+          }
+        }
+      ],
+      "message": "Organize imports"
+    },
+    "location": {
+      "column": 1,
+      "row": 1
+    },
+    "message": "Import block is un-sorted or un-formatted",
+    "name": "unsorted-imports",
+    "noqa_row": 1,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/unsorted-imports"
+  },
+  {
+    "cell": null,
+    "code": "I001",
+    "end_location": {
+      "column": 30,
+      "row": 2
+    },
+    "filename": "C:\\Users\\asus\\OneDrive\\Desktop\\data science project\\TERRASCAN_9.0.3_SECURITY_ASSESSMENT_BUILD\\terrascan_assessment\\src\\terrascan\\schemas.py",
+    "fix": {
+      "applicability": "safe",
+      "edits": [
+        {
+          "content": "from datetime import datetime\n\nfrom pydantic import BaseModel, ConfigDict, Field\n\n\n",
+          "end_location": {
+            "column": 1,
+            "row": 4
+          },
+          "location": {
+            "column": 1,
+            "row": 1
+          }
+        }
+      ],
+      "message": "Organize imports"
+    },
+    "location": {
+      "column": 1,
+      "row": 1
+    },
+    "message": "Import block is un-sorted or un-formatted",
+    "name": "unsorted-imports",
+    "noqa_row": 1,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/unsorted-imports"
+  },
+  {
+    "cell": null,
+    "code": "I001",
+    "end_location": {
+      "column": 10,
+      "row": 14
+    },
+    "filename": "C:\\Users\\asus\\OneDrive\\Desktop\\data science project\\TERRASCAN_9.0.3_SECURITY_ASSESSMENT_BUILD\\terrascan_assessment\\src\\terrascan\\security.py",
+    "fix": {
+      "applicability": "safe",
+      "edits": [
+        {
+          "content": "import os\nfrom collections import defaultdict, deque\nfrom datetime import datetime, timezone\nfrom hashlib import sha256\nfrom threading import Lock\nfrom time import monotonic\nfrom uuid import uuid4\n\nfrom fastapi import Request\nfrom fastapi.responses import JSONResponse\nfrom sqlalchemy import desc, select, text\n\nfrom .config import API_KEY, APP_ENV, OIDC_AUDIENCE, OIDC_ISSUER, OIDC_JWKS_URL\nfrom .db import SessionLocal\nfrom .models import AuditEvent\n\n",
+          "end_location": {
+            "column": 1,
+            "row": 16
+          },
+          "location": {
+            "column": 1,
+            "row": 2
+          }
+        }
+      ],
+      "message": "Organize imports"
+    },
+    "location": {
+      "column": 1,
+      "row": 2
+    },
+    "message": "Import block is un-sorted or un-formatted",
+    "name": "unsorted-imports",
+    "noqa_row": 2,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/unsorted-imports"
+  },
+  {
+    "cell": null,
+    "code": "F401",
+    "end_location": {
+      "column": 10,
+      "row": 14
+    },
+    "filename": "C:\\Users\\asus\\OneDrive\\Desktop\\data science project\\TERRASCAN_9.0.3_SECURITY_ASSESSMENT_BUILD\\terrascan_assessment\\src\\terrascan\\security.py",
+    "fix": {
+      "applicability": "safe",
+      "edits": [
+        {
+          "content": "",
+          "end_location": {
+            "column": 1,
+            "row": 15
+          },
+          "location": {
+            "column": 1,
+            "row": 14
+          }
+        }
+      ],
+      "message": "Remove unused import: `os`"
+    },
+    "location": {
+      "column": 8,
+      "row": 14
+    },
+    "message": "`os` imported but unused",
+    "name": "unused-import",
+    "noqa_row": 14,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/unused-import"
+  },
+  {
+    "cell": null,
+    "code": "BLE001",
+    "end_location": {
+      "column": 29,
+      "row": 124
+    },
+    "filename": "C:\\Users\\asus\\OneDrive\\Desktop\\data science project\\TERRASCAN_9.0.3_SECURITY_ASSESSMENT_BUILD\\terrascan_assessment\\src\\terrascan\\security.py",
+    "fix": null,
+    "location": {
+      "column": 20,
+      "row": 124
+    },
+    "message": "Do not catch blind exception: `Exception`",
+    "name": "catch-exception-or-base-exception",
+    "noqa_row": 124,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/catch-exception-or-base-exception"
+  },
+  {
+    "cell": null,
+    "code": "PIE810",
+    "end_location": {
+      "column": 84,
+      "row": 141
+    },
+    "filename": "C:\\Users\\asus\\OneDrive\\Desktop\\data science project\\TERRASCAN_9.0.3_SECURITY_ASSESSMENT_BUILD\\terrascan_assessment\\src\\terrascan\\security.py",
+    "fix": {
+      "applicability": "unsafe",
+      "edits": [
+        {
+          "content": "path.startswith((\"/graph/\", \"/organisations/\"))",
+          "end_location": {
+            "column": 84,
+            "row": 141
+          },
+          "location": {
+            "column": 20,
+            "row": 141
+          }
+        }
+      ],
+      "message": "Merge into a single `startswith` call"
+    },
+    "location": {
+      "column": 20,
+      "row": 141
+    },
+    "message": "Call `startswith` once with a `tuple`",
+    "name": "multiple-starts-ends-with",
+    "noqa_row": 141,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/multiple-starts-ends-with"
+  },
+  {
+    "cell": null,
+    "code": "BLE001",
+    "end_location": {
+      "column": 25,
+      "row": 175
+    },
+    "filename": "C:\\Users\\asus\\OneDrive\\Desktop\\data science project\\TERRASCAN_9.0.3_SECURITY_ASSESSMENT_BUILD\\terrascan_assessment\\src\\terrascan\\security.py",
+    "fix": null,
+    "location": {
+      "column": 16,
+      "row": 175
+    },
+    "message": "Do not catch blind exception: `Exception`",
+    "name": "catch-exception-or-base-exception",
+    "noqa_row": 175,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/catch-exception-or-base-exception"
+  },
+  {
+    "cell": null,
+    "code": "I001",
+    "end_location": {
+      "column": 23,
+      "row": 8
+    },
+    "filename": "C:\\Users\\asus\\OneDrive\\Desktop\\data science project\\TERRASCAN_9.0.3_SECURITY_ASSESSMENT_BUILD\\terrascan_assessment\\src\\terrascan\\temporal_exposure.py",
+    "fix": {
+      "applicability": "safe",
+      "edits": [
+        {
+          "content": "from __future__ import annotations\n\nfrom datetime import datetime, timezone\nfrom math import isfinite\nfrom typing import Any\n\n\n",
+          "end_location": {
+            "column": 1,
+            "row": 11
+          },
+          "location": {
+            "column": 1,
+            "row": 5
+          }
+        }
+      ],
+      "message": "Organize imports"
+    },
+    "location": {
+      "column": 1,
+      "row": 5
+    },
+    "message": "Import block is un-sorted or un-formatted",
+    "name": "unsorted-imports",
+    "noqa_row": 5,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/unsorted-imports"
+  },
+  {
+    "cell": null,
+    "code": "SIM103",
+    "end_location": {
+      "column": 16,
+      "row": 42
+    },
+    "filename": "C:\\Users\\asus\\OneDrive\\Desktop\\data science project\\TERRASCAN_9.0.3_SECURITY_ASSESSMENT_BUILD\\terrascan_assessment\\src\\terrascan\\terragraph.py",
+    "fix": {
+      "applicability": "unsafe",
+      "edits": [
+        {
+          "content": "return not (end is not None and end <= moment)",
+          "end_location": {
+            "column": 16,
+            "row": 42
+          },
+          "location": {
+            "column": 5,
+            "row": 40
+          }
+        }
+      ],
+      "message": "Replace with `return not (end is not None and end <= moment)`"
+    },
+    "location": {
+      "column": 5,
+      "row": 40
+    },
+    "message": "Return the condition `not (end is not None and end <= moment)` directly",
+    "name": "needless-bool",
+    "noqa_row": 40,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/needless-bool"
+  },
+  {
+    "cell": null,
+    "code": "RUF007",
+    "end_location": {
+      "column": 24,
+      "row": 298
+    },
+    "filename": "C:\\Users\\asus\\OneDrive\\Desktop\\data science project\\TERRASCAN_9.0.3_SECURITY_ASSESSMENT_BUILD\\terrascan_assessment\\src\\terrascan\\terragraph.py",
+    "fix": {
+      "applicability": "unsafe",
+      "edits": [
+        {
+          "content": "import itertools\n",
+          "end_location": {
+            "column": 1,
+            "row": 20
+          },
+          "location": {
+            "column": 1,
+            "row": 20
+          }
+        },
+        {
+          "content": "itertools.pairwise(path)",
+          "end_location": {
+            "column": 40,
+            "row": 298
+          },
+          "location": {
+            "column": 21,
+            "row": 298
+          }
+        }
+      ],
+      "message": "Replace `zip()` with `itertools.pairwise()`"
+    },
+    "location": {
+      "column": 21,
+      "row": 298
+    },
+    "message": "Prefer `itertools.pairwise()` over `zip()` when iterating over successive pairs",
+    "name": "zip-instead-of-pairwise",
+    "noqa_row": 298,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/zip-instead-of-pairwise"
+  },
+  {
+    "cell": null,
+    "code": "I001",
+    "end_location": {
+      "column": 10,
+      "row": 11
+    },
+    "filename": "C:\\Users\\asus\\OneDrive\\Desktop\\data science project\\TERRASCAN_9.0.3_SECURITY_ASSESSMENT_BUILD\\terrascan_assessment\\src\\terrascan\\vulnerability_matching.py",
+    "fix": {
+      "applicability": "safe",
+      "edits": [
+        {
+          "content": "from __future__ import annotations\n\nimport re\nfrom dataclasses import dataclass\n\n",
+          "end_location": {
+            "column": 1,
+            "row": 13
+          },
+          "location": {
+            "column": 1,
+            "row": 9
+          }
+        }
+      ],
+      "message": "Organize imports"
+    },
+    "location": {
+      "column": 1,
+      "row": 9
+    },
+    "message": "Import block is un-sorted or un-formatted",
+    "name": "unsorted-imports",
+    "noqa_row": 9,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/unsorted-imports"
+  },
+  {
+    "cell": null,
+    "code": "I001",
+    "end_location": {
+      "column": 10,
+      "row": 1
+    },
+    "filename": "C:\\Users\\asus\\OneDrive\\Desktop\\data science project\\TERRASCAN_9.0.3_SECURITY_ASSESSMENT_BUILD\\terrascan_assessment\\tests\\test_api.py",
+    "fix": {
+      "applicability": "safe",
+      "edits": [
+        {
+          "content": "import os\n\n",
+          "end_location": {
+            "column": 1,
+            "row": 2
+          },
+          "location": {
+            "column": 1,
+            "row": 1
+          }
+        }
+      ],
+      "message": "Organize imports"
+    },
+    "location": {
+      "column": 1,
+      "row": 1
+    },
+    "message": "Import block is un-sorted or un-formatted",
+    "name": "unsorted-imports",
+    "noqa_row": 1,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/unsorted-imports"
+  },
+  {
+    "cell": null,
+    "code": "I001",
+    "end_location": {
+      "column": 30,
+      "row": 4
+    },
+    "filename": "C:\\Users\\asus\\OneDrive\\Desktop\\data science project\\TERRASCAN_9.0.3_SECURITY_ASSESSMENT_BUILD\\terrascan_assessment\\tests\\test_api.py",
+    "fix": {
+      "applicability": "safe",
+      "edits": [
+        {
+          "content": "from fastapi.testclient import TestClient\n\nfrom terrascan.api import app\n\n",
+          "end_location": {
+            "column": 1,
+            "row": 6
+          },
+          "location": {
+            "column": 1,
+            "row": 3
+          }
+        }
+      ],
+      "message": "Organize imports"
+    },
+    "location": {
+      "column": 1,
+      "row": 3
+    },
+    "message": "Import block is un-sorted or un-formatted",
+    "name": "unsorted-imports",
+    "noqa_row": 3,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/unsorted-imports"
+  },
+  {
+    "cell": null,
+    "code": "I001",
+    "end_location": {
+      "column": 42,
+      "row": 119
+    },
+    "filename": "C:\\Users\\asus\\OneDrive\\Desktop\\data science project\\TERRASCAN_9.0.3_SECURITY_ASSESSMENT_BUILD\\terrascan_assessment\\tests\\test_api.py",
+    "fix": {
+      "applicability": "safe",
+      "edits": [
+        {
+          "content": "    from terrascan import db as db_module\n    from terrascan import security\n    from terrascan.db import SessionLocal\n    from terrascan.models import Organisation, OrganisationMembership\n",
+          "end_location": {
+            "column": 1,
+            "row": 120
+          },
+          "location": {
+            "column": 1,
+            "row": 117
+          }
+        }
+      ],
+      "message": "Organize imports"
+    },
+    "location": {
+      "column": 5,
+      "row": 117
+    },
+    "message": "Import block is un-sorted or un-formatted",
+    "name": "unsorted-imports",
+    "noqa_row": 117,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/unsorted-imports"
+  },
+  {
+    "cell": null,
+    "code": "I001",
+    "end_location": {
+      "column": 42,
+      "row": 154
+    },
+    "filename": "C:\\Users\\asus\\OneDrive\\Desktop\\data science project\\TERRASCAN_9.0.3_SECURITY_ASSESSMENT_BUILD\\terrascan_assessment\\tests\\test_api.py",
+    "fix": {
+      "applicability": "safe",
+      "edits": [
+        {
+          "content": "    from terrascan import api as api_module\n    from terrascan import db as db_module\n    from terrascan import security\n    from terrascan.db import SessionLocal\n    from terrascan.models import OrganisationMembership\n",
+          "end_location": {
+            "column": 1,
+            "row": 155
+          },
+          "location": {
+            "column": 1,
+            "row": 152
+          }
+        }
+      ],
+      "message": "Organize imports"
+    },
+    "location": {
+      "column": 5,
+      "row": 152
+    },
+    "message": "Import block is un-sorted or un-formatted",
+    "name": "unsorted-imports",
+    "noqa_row": 152,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/unsorted-imports"
+  },
+  {
+    "cell": null,
+    "code": "I001",
+    "end_location": {
+      "column": 42,
+      "row": 178
+    },
+    "filename": "C:\\Users\\asus\\OneDrive\\Desktop\\data science project\\TERRASCAN_9.0.3_SECURITY_ASSESSMENT_BUILD\\terrascan_assessment\\tests\\test_api.py",
+    "fix": {
+      "applicability": "safe",
+      "edits": [
+        {
+          "content": "    from terrascan import api as api_module\n    from terrascan import db as db_module\n    from terrascan import security\n    from terrascan.db import SessionLocal\n    from terrascan.models import OrganisationMembership\n",
+          "end_location": {
+            "column": 1,
+            "row": 179
+          },
+          "location": {
+            "column": 1,
+            "row": 176
+          }
+        }
+      ],
+      "message": "Organize imports"
+    },
+    "location": {
+      "column": 5,
+      "row": 176
+    },
+    "message": "Import block is un-sorted or un-formatted",
+    "name": "unsorted-imports",
+    "noqa_row": 176,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/unsorted-imports"
+  },
+  {
+    "cell": null,
+    "code": "I001",
+    "end_location": {
+      "column": 52,
+      "row": 213
+    },
+    "filename": "C:\\Users\\asus\\OneDrive\\Desktop\\data science project\\TERRASCAN_9.0.3_SECURITY_ASSESSMENT_BUILD\\terrascan_assessment\\tests\\test_api.py",
+    "fix": {
+      "applicability": "safe",
+      "edits": [
+        {
+          "content": "    from terrascan import db as db_module\n    from terrascan import security\n",
+          "end_location": {
+            "column": 1,
+            "row": 214
+          },
+          "location": {
+            "column": 1,
+            "row": 213
+          }
+        }
+      ],
+      "message": "Organize imports"
+    },
+    "location": {
+      "column": 5,
+      "row": 213
+    },
+    "message": "Import block is un-sorted or un-formatted",
+    "name": "unsorted-imports",
+    "noqa_row": 213,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/unsorted-imports"
+  },
+  {
+    "cell": null,
+    "code": "I001",
+    "end_location": {
+      "column": 52,
+      "row": 237
+    },
+    "filename": "C:\\Users\\asus\\OneDrive\\Desktop\\data science project\\TERRASCAN_9.0.3_SECURITY_ASSESSMENT_BUILD\\terrascan_assessment\\tests\\test_api.py",
+    "fix": {
+      "applicability": "safe",
+      "edits": [
+        {
+          "content": "    from datetime import datetime, timedelta, timezone\n\n    from terrascan.security import _audit_time_text\n",
+          "end_location": {
+            "column": 1,
+            "row": 238
+          },
+          "location": {
+            "column": 1,
+            "row": 236
+          }
+        }
+      ],
+      "message": "Organize imports"
+    },
+    "location": {
+      "column": 5,
+      "row": 236
+    },
+    "message": "Import block is un-sorted or un-formatted",
+    "name": "unsorted-imports",
+    "noqa_row": 236,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/unsorted-imports"
+  },
+  {
+    "cell": null,
+    "code": "I001",
+    "end_location": {
+      "column": 2,
+      "row": 35
+    },
+    "filename": "C:\\Users\\asus\\OneDrive\\Desktop\\data science project\\TERRASCAN_9.0.3_SECURITY_ASSESSMENT_BUILD\\terrascan_assessment\\tests\\test_oidc_and_tenant_isolation.py",
+    "fix": {
+      "applicability": "safe",
+      "edits": [
+        {
+          "content": "import base64\nimport hashlib\nimport hmac\nimport json\nfrom datetime import datetime, timedelta, timezone\nfrom http.server import BaseHTTPRequestHandler, ThreadingHTTPServer\nfrom threading import Thread\n\nimport jwt\nimport pytest\nfrom cryptography.hazmat.primitives import serialization\nfrom cryptography.hazmat.primitives.asymmetric import rsa\nfrom fastapi.testclient import TestClient\nfrom jwt.algorithms import RSAAlgorithm\nfrom sqlalchemy import create_engine\nfrom sqlalchemy.orm import sessionmaker\n\nfrom terrascan import api as api_module\nfrom terrascan import db as db_module\nfrom terrascan import security as security_module\nfrom terrascan.db import Base\nfrom terrascan.models import (\n    Asset,\n    Evidence,\n    Organisation,\n    OrganisationMembership,\n    Vulnerability,\n)\n\n",
+          "end_location": {
+            "column": 1,
+            "row": 37
+          },
+          "location": {
+            "column": 1,
+            "row": 8
+          }
+        }
+      ],
+      "message": "Organize imports"
+    },
+    "location": {
+      "column": 1,
+      "row": 8
+    },
+    "message": "Import block is un-sorted or un-formatted",
+    "name": "unsorted-imports",
+    "noqa_row": 8,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/unsorted-imports"
+  },
+  {
+    "cell": null,
+    "code": "I001",
+    "end_location": {
+      "column": 16,
+      "row": 462
+    },
+    "filename": "C:\\Users\\asus\\OneDrive\\Desktop\\data science project\\TERRASCAN_9.0.3_SECURITY_ASSESSMENT_BUILD\\terrascan_assessment\\tests\\test_oidc_and_tenant_isolation.py",
+    "fix": {
+      "applicability": "safe",
+      "edits": [
+        {
+          "content": "    from pathlib import Path\n\n    import yaml\n",
+          "end_location": {
+            "column": 1,
+            "row": 463
+          },
+          "location": {
+            "column": 1,
+            "row": 461
+          }
+        }
+      ],
+      "message": "Organize imports"
+    },
+    "location": {
+      "column": 5,
+      "row": 461
+    },
+    "message": "Import block is un-sorted or un-formatted",
+    "name": "unsorted-imports",
+    "noqa_row": 461,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/unsorted-imports"
+  },
+  {
+    "cell": null,
+    "code": "I001",
+    "end_location": {
+      "column": 14,
+      "row": 10
+    },
+    "filename": "C:\\Users\\asus\\OneDrive\\Desktop\\data science project\\TERRASCAN_9.0.3_SECURITY_ASSESSMENT_BUILD\\terrascan_assessment\\tests\\test_postgres_rls_integration.py",
+    "fix": {
+      "applicability": "safe",
+      "edits": [
+        {
+          "content": "import os\nimport uuid\n\nimport pytest\n\n",
+          "end_location": {
+            "column": 1,
+            "row": 12
+          },
+          "location": {
+            "column": 1,
+            "row": 8
+          }
+        }
+      ],
+      "message": "Organize imports"
+    },
+    "location": {
+      "column": 1,
+      "row": 8
+    },
+    "message": "Import block is un-sorted or un-formatted",
+    "name": "unsorted-imports",
+    "noqa_row": 8,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/unsorted-imports"
+  },
+  {
+    "cell": null,
+    "code": "SIM117",
+    "end_location": {
+      "column": 46,
+      "row": 46
+    },
+    "filename": "C:\\Users\\asus\\OneDrive\\Desktop\\data science project\\TERRASCAN_9.0.3_SECURITY_ASSESSMENT_BUILD\\terrascan_assessment\\tests\\test_postgres_rls_integration.py",
+    "fix": null,
+    "location": {
+      "column": 17,
+      "row": 45
+    },
+    "message": "Use a single `with` statement with multiple contexts instead of nested `with` statements",
+    "name": "multiple-with-statements",
+    "noqa_row": 45,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/multiple-with-statements"
+  },
+  {
+    "cell": null,
+    "code": "SIM117",
+    "end_location": {
+      "column": 46,
+      "row": 53
+    },
+    "filename": "C:\\Users\\asus\\OneDrive\\Desktop\\data science project\\TERRASCAN_9.0.3_SECURITY_ASSESSMENT_BUILD\\terrascan_assessment\\tests\\test_postgres_rls_integration.py",
+    "fix": null,
+    "location": {
+      "column": 17,
+      "row": 52
+    },
+    "message": "Use a single `with` statement with multiple contexts instead of nested `with` statements",
+    "name": "multiple-with-statements",
+    "noqa_row": 52,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/multiple-with-statements"
+  },
+  {
+    "cell": null,
+    "code": "I001",
+    "end_location": {
+      "column": 45,
+      "row": 1
+    },
+    "filename": "C:\\Users\\asus\\OneDrive\\Desktop\\data science project\\TERRASCAN_9.0.3_SECURITY_ASSESSMENT_BUILD\\terrascan_assessment\\tests\\test_scoring.py",
+    "fix": {
+      "applicability": "safe",
+      "edits": [
+        {
+          "content": "from terrascan.scoring import calculate_risk\n\n\n",
+          "end_location": {
+            "column": 1,
+            "row": 3
+          },
+          "location": {
+            "column": 1,
+            "row": 1
+          }
+        }
+      ],
+      "message": "Organize imports"
+    },
+    "location": {
+      "column": 1,
+      "row": 1
+    },
+    "message": "Import block is un-sorted or un-formatted",
+    "name": "unsorted-imports",
+    "noqa_row": 1,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/unsorted-imports"
+  },
+  {
+    "cell": null,
+    "code": "I001",
+    "end_location": {
+      "column": 50,
+      "row": 47
+    },
+    "filename": "C:\\Users\\asus\\OneDrive\\Desktop\\data science project\\TERRASCAN_9.0.3_SECURITY_ASSESSMENT_BUILD\\terrascan_assessment\\tests\\test_scoring.py",
+    "fix": {
+      "applicability": "safe",
+      "edits": [
+        {
+          "content": "    import pandas as pd\n\n    from terrascan.benchmark import run_benchmark\n",
+          "end_location": {
+            "column": 1,
+            "row": 48
+          },
+          "location": {
+            "column": 1,
+            "row": 46
+          }
+        }
+      ],
+      "message": "Organize imports"
+    },
+    "location": {
+      "column": 5,
+      "row": 46
+    },
+    "message": "Import block is un-sorted or un-formatted",
+    "name": "unsorted-imports",
+    "noqa_row": 46,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/unsorted-imports"
+  },
+  {
+    "cell": null,
+    "code": "I001",
+    "end_location": {
+      "column": 70,
+      "row": 62
+    },
+    "filename": "C:\\Users\\asus\\OneDrive\\Desktop\\data science project\\TERRASCAN_9.0.3_SECURITY_ASSESSMENT_BUILD\\terrascan_assessment\\tests\\test_scoring.py",
+    "fix": {
+      "applicability": "safe",
+      "edits": [
+        {
+          "content": "    from datetime import datetime, timezone\n\n    from terrascan.temporal_exposure import analyse_temporal_exposure\n",
+          "end_location": {
+            "column": 1,
+            "row": 63
+          },
+          "location": {
+            "column": 1,
+            "row": 61
+          }
+        }
+      ],
+      "message": "Organize imports"
+    },
+    "location": {
+      "column": 5,
+      "row": 61
+    },
+    "message": "Import block is un-sorted or un-formatted",
+    "name": "unsorted-imports",
+    "noqa_row": 61,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/unsorted-imports"
+  },
+  {
+    "cell": null,
+    "code": "I001",
+    "end_location": {
+      "column": 70,
+      "row": 84
+    },
+    "filename": "C:\\Users\\asus\\OneDrive\\Desktop\\data science project\\TERRASCAN_9.0.3_SECURITY_ASSESSMENT_BUILD\\terrascan_assessment\\tests\\test_scoring.py",
+    "fix": {
+      "applicability": "safe",
+      "edits": [
+        {
+          "content": "    from datetime import datetime, timezone\n\n    from terrascan.temporal_exposure import analyse_temporal_exposure\n",
+          "end_location": {
+            "column": 1,
+            "row": 85
+          },
+          "location": {
+            "column": 1,
+            "row": 83
+          }
+        }
+      ],
+      "message": "Organize imports"
+    },
+    "location": {
+      "column": 5,
+      "row": 83
+    },
+    "message": "Import block is un-sorted or un-formatted",
+    "name": "unsorted-imports",
+    "noqa_row": 83,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/unsorted-imports"
+  },
+  {
+    "cell": null,
+    "code": "I001",
+    "end_location": {
+      "column": 52,
+      "row": 46
+    },
+    "filename": "C:\\Users\\asus\\OneDrive\\Desktop\\data science project\\TERRASCAN_9.0.3_SECURITY_ASSESSMENT_BUILD\\terrascan_assessment\\tests\\test_terragraph_and_chronicle.py",
+    "fix": {
+      "applicability": "safe",
+      "edits": [
+        {
+          "content": "    from hashlib import sha256\n\n    from terrascan.security import _audit_time_text\n",
+          "end_location": {
+            "column": 1,
+            "row": 47
+          },
+          "location": {
+            "column": 1,
+            "row": 45
+          }
+        }
+      ],
+      "message": "Organize imports"
+    },
+    "location": {
+      "column": 5,
+      "row": 45
+    },
+    "message": "Import block is un-sorted or un-formatted",
+    "name": "unsorted-imports",
+    "noqa_row": 45,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/unsorted-imports"
+  }
+]

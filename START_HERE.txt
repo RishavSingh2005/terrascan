@@ -1,0 +1,43 @@
+TERRASCAN 9.0.3 — QUICK START (Windows 11 / local development)
+
+LOCAL DEVELOPMENT (SQLite; no customer data)
+1. Install Python 3.10+.
+2. PowerShell in this folder:
+   python -m venv .venv
+   .\.venv\Scripts\Activate.ps1
+   pip install -e ".[dev,research]"
+   Copy-Item .env.example .env
+3. Keep TERRASCAN_ENV=development and TERRASCAN_DATABASE_URL=sqlite:///./terrascan.db.
+4. Run:
+   $env:PYTHONPATH = "$PWD\src"
+   alembic upgrade head
+   uvicorn terrascan.api:app --reload
+5. Second terminal:
+   .\.venv\Scripts\Activate.ps1
+   $env:PYTHONPATH = "$PWD\src"
+   streamlit run src/terrascan/dashboard.py
+6. API docs: http://127.0.0.1:8000/docs
+7. Tests: pytest -q
+
+PRODUCTION / COMMERCIAL PILOT
+- Do not use SQLite or the development dashboard profile.
+- Configure three independent secrets: POSTGRES_PASSWORD, TERRASCAN_APP_DB_PASSWORD,
+  and your OIDC provider's credentials/configuration.
+- Configure HTTPS OIDC issuer, audience, and JWKS URL.
+- The Compose stack uses a migration administrator and a separate non-superuser
+  terrascan_app runtime role. Do not replace the runtime URL with the admin URL.
+- Provision organisation membership with the exact OIDC `sub` using the controlled
+  scripts/provision-membership.py operator tool.
+- Every tenant request needs X-Organisation-ID, an OIDC org_ids claim, and an active
+  database membership. viewer is read-only; analyst/admin/owner can write.
+- Read docs/TENANT_ISOLATION_9.0.md and docs/COMMERCIAL_READINESS.md before any pilot.
+- Run the opt-in PostgreSQL RLS integration test against a migrated disposable
+  PostgreSQL database using the non-superuser runtime role:
+  $env:TERRASCAN_TEST_POSTGRES_APP_URL = "postgresql+psycopg://terrascan_app:...@localhost:5432/terrascan_test"
+  pytest -q tests/test_postgres_rls_integration.py
+- Membership provisioning requires a separate privileged URL in
+  TERRASCAN_MEMBERSHIP_ADMIN_DATABASE_URL; the runtime app role is read-only.
+- Independent penetration testing, operational readiness, legal/privacy review,
+  and customer contracts remain required before launch.
+
+Only assess assets that the customer owns or has explicitly authorised in writing.
