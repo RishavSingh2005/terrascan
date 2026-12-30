@@ -1,4 +1,4 @@
-# TERRASCAN 9.0.4
+# TERRASCAN 0.0.1
 
 **Adaptive Cyber Exposure Intelligence** — a defensive research and pilot platform for authorised asset inventory, vulnerability context, temporal observations, relationship analysis, and evidence-backed prioritisation.
 
