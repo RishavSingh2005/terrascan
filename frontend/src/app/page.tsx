@@ -215,7 +215,7 @@ export default function Home() {
           </div>)}
         </nav>
         <div className="sidebar-bottom">
-          <div className="analyst-card"><div className="avatar">TS</div>{!compact && <span><b>Analyst workspace</b><small>Local development</small></span>}<button className="icon-button" aria-label="Workspace information"><CircleHelp size={16} /></button></div>
+          <div className="analyst-card"><div className="avatar">TS</div>{!compact && <span><b>Analyst workspace</b><small>Exposure preview</small></span>}<button className="icon-button" aria-label="Workspace information"><CircleHelp size={16} /></button></div>
         </div>
       </aside>
 
